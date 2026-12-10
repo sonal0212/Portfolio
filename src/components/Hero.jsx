@@ -106,19 +106,19 @@ export default function Hero() {
 
           {/* Handwritten subtitle */}
           <p className="hero__subtitle caveat">
-            Backend Developer ✦ Microservices × Generative AI ✦ 2+ yrs
+            Software Engineer ✦ AI Systems & Backend ✦ Java · Python
           </p>
 
           <div className="hero__divider" />
 
           {/* Summary */}
           <p className="hero__summary">
-            Backend developer at the intersection of scalable microservices and
-            Generative AI. I ship production{' '}
-            <mark>MCP servers</mark>, <mark>RAG and AI data pipelines</mark>, and
-            the governance that keeps models safe to ship — on{' '}
-            <mark>Java / Spring Boot</mark> and Python backends. Currently
-            fine-tuning <mark>Qwen3-VL</mark> for document AI.
+            I build production AI services on <mark>Java / Spring Boot</mark> and
+            Python: an <mark>MCP agent server</mark>, <mark>RAG</mark> and
+            multi-model LLM routing, document-AI pipelines and event-driven
+            ingestion, plus the retries, access control, monitoring and
+            evaluation gates that keep them reliable. Currently building a{' '}
+            <mark>PyTorch LoRA</mark> fine-tuning pipeline for Qwen3-VL.
           </p>
 
           {/* Quick stats */}
@@ -132,23 +132,23 @@ export default function Hero() {
             <div className="hero__stat-sep" />
             <div className="hero__stat">
               <span className="hero__stat-num caveat">
-                <CountUp end={45} duration={1500} delay={1850} />
+                <CountUp end={4} duration={1500} delay={1850} />
               </span>
-              <span className="hero__stat-label mono">features shipped</span>
+              <span className="hero__stat-label mono">production AI systems</span>
             </div>
             <div className="hero__stat-sep" />
             <div className="hero__stat">
               <span className="hero__stat-num caveat">
-                <CountUp end={5000} duration={1800} delay={1900} />
+                <CountUp end={15} duration={1800} delay={1900} />
               </span>
-              <span className="hero__stat-label mono">users impacted</span>
+              <span className="hero__stat-label mono">MCP tools shipped</span>
             </div>
             <div className="hero__stat-sep" />
             <div className="hero__stat">
               <span className="hero__stat-num caveat">
-                <CountUp end={7} duration={1300} delay={1950} />
+                <CountUp end={2} suffix="" duration={1300} delay={1950} />
               </span>
-              <span className="hero__stat-label mono">active projects</span>
+              <span className="hero__stat-label mono">promotions</span>
             </div>
           </div>
 

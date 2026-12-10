@@ -8,80 +8,55 @@ const screenshot = (url, waitMs = 0) => {
 
 const projects = [
   {
-    title: 'Governed MCP Data Server',
-    subtitle: 'Governed AI data distribution over MCP',
-    period: '2026',
-    description:
-      'An MCP server that distributes governed datasets to AI agents. API keys map to roles that control which datasets and columns are visible, PII is masked by classification, rows are filtered per role, and SQL is parsed so only single read-only queries on allowed datasets run. Every call lands in a hash-chained audit log, with lineage and freshness/quality checks exposed as tools. 68 tests, CI on GitHub Actions.',
-    tags: ['Python', 'MCP', 'DuckDB', 'sqlglot', 'RBAC', 'PII Masking', 'Audit Log', 'Prometheus'],
-    accent: '#8A4B08',
-    label: '01',
-    github: 'https://github.com/sonal0212/governed-mcp-data-server',
-    image: screenshot('https://github.com/sonal0212/governed-mcp-data-server'),
-  },
-  {
-    title: 'AI-Ready Data Pipeline',
-    subtitle: 'ETL → data quality → embeddings → RAG',
-    period: '2026',
-    description:
-      'Turns raw financial data (CSV, Excel, Parquet, text filings) into validated, AI-ready data. Declarative YAML quality rules quarantine bad rows and fail the run on critical breaches, every run records its lineage, and documents are chunked and embedded for a FastAPI search and question-answering API with citations. 70 tests, runs fully offline.',
-    tags: ['Python', 'Pandas', 'FastAPI', 'pgvector', 'RAG', 'Data Quality', 'Lineage', 'Docker'],
-    accent: '#1F6F78',
-    label: '02',
-    github: 'https://github.com/sonal0212/ai-ready-data-pipeline',
-    image: screenshot('https://github.com/sonal0212/ai-ready-data-pipeline'),
-  },
-  {
     title: 'Model Governance Gate',
-    subtitle: 'Evaluation gates before any model swap',
+    subtitle: 'MLOps release control for model changes',
     period: '2026',
     description:
-      'A model and prompt registry with a lifecycle state machine. Candidates must pass YAML-defined evaluation gates (accuracy, schema validity, no regression against production) and get four-eyes approval before promotion. PSI/KS drift checks flag production models for re-evaluation, rollback is one command, and every change is recorded in a tamper-evident audit trail. 83 tests.',
-    tags: ['Python', 'FastAPI', 'SQLAlchemy', 'Evaluation Gates', 'Drift Monitoring', 'MLOps'],
+      'Every model or prompt change goes through evaluation gates, an A/B significance test against production and two-person approval before release. Runs are tracked in MLflow and synced to its model registry, a streaming monitor reads inference events (Kafka) and raises drift alerts, and rollback is one command. Python, FastAPI, Docker, CI on GitHub Actions; 104 tests.',
+    tags: ['Python', 'FastAPI', 'MLflow', 'Kafka', 'Drift Monitoring', 'Docker', 'CI/CD'],
     accent: '#5B2C83',
-    label: '03',
+    label: '01',
     github: 'https://github.com/sonal0212/model-governance-gate',
     image: screenshot('https://github.com/sonal0212/model-governance-gate'),
   },
   {
-    title: 'Receipt Slayer',
-    subtitle: 'AI Expense Pipeline — Hackathon Winner, ₹2L',
+    title: 'Governed MCP Data Server',
+    subtitle: 'Secure data access for AI agents',
     period: '2026',
     description:
-      'Winner of the AI Trailblazer Hackathon, a company-wide event at PetroIT — built by a team using spec-driven development with AI tools. A multi-model pipeline turns a receipt photo into structured data: OCR text extraction → LLM categorisation → DB insert, with monthly reporting and anomaly flagging on top. The Claude API generates natural-language financial insights. Shipped alongside a full BRD, pitch deck, and architecture diagrams.',
-    tags: ['Claude API', 'OpenAI', 'OCR', 'Multi-Model Pipeline', 'React Native', 'Node.js', 'PostgreSQL'],
+      'An MCP server that gives AI agents read-only data access with role-based access, PII masking, SQL guardrails and a tamper-evident audit log. It also discovers and classifies AI assets (agents, models, MCP tools) and keeps a knowledge graph for impact analysis, with Neo4j as an optional backend. Python; 98 tests.',
+    tags: ['Python', 'MCP', 'RBAC', 'PII Masking', 'Neo4j', 'Docker'],
+    accent: '#8A4B08',
+    label: '02',
+    github: 'https://github.com/sonal0212/governed-mcp-data-server',
+    image: screenshot('https://github.com/sonal0212/governed-mcp-data-server'),
+  },
+  {
+    title: 'TaskFlow AI',
+    subtitle: 'Spring AI task platform',
+    period: '2024 — Present',
+    description:
+      'A real-time task manager on Spring Boot. Spring AI suggests and prioritises tasks, WebSocket (STOMP) keeps users in sync, JWT uses short-lived access tokens with refresh-token rotation, and Redis caching takes load off PostgreSQL.',
+    tags: ['Java', 'Spring Boot', 'Spring AI', 'Redis', 'WebSocket', 'JWT', 'PostgreSQL'],
+    accent: '#2C4A7C',
+    label: '03',
+    github: 'https://github.com/sonal0212/TaskFlow-AI',
+    live: 'https://taskflowwithai.netlify.app/',
+    image: screenshot('https://taskflowwithai.netlify.app/'),
+  },
+  {
+    title: 'Receipt Slayer',
+    subtitle: 'OCR + LLM expense pipeline',
+    period: '2026',
+    description:
+      'Winner of the AI Trailblazer Hackathon at PetroIT, built as a team. A receipt photo goes through OCR, LLM categorisation and a database insert, with monthly reporting and anomaly flagging on top.',
+    tags: ['Claude API', 'OpenAI', 'OCR', 'Node.js', 'PostgreSQL'],
     accent: '#1A5C3A',
     label: '04',
     award: 'Hackathon Winner · ₹2 Lakh',
     github: 'https://github.com/sonal0212/Receipt-Slayer',
     live: 'https://receipt-slayer.netlify.app/',
     image: screenshot('https://receipt-slayer.netlify.app/'),
-  },
-  {
-    title: 'TaskFlow AI',
-    subtitle: 'Spring AI Task Platform',
-    period: '2024 — Present',
-    description:
-      'Spring AI with GPT-4o-mini drives intelligent task suggestions and auto-prioritisation, on a Spring Boot backend built for concurrency: Redis read-through caching to relieve PostgreSQL, JWT auth with short-lived access tokens, refresh-token rotation, and Redis token blacklisting. Real-time multi-user collaboration over WebSocket (STOMP).',
-    tags: ['Spring AI', 'OpenAI', 'Spring Boot', 'Next.js', 'TypeScript', 'PostgreSQL', 'Redis', 'WebSocket', 'JWT'],
-    accent: '#2C4A7C',
-    label: '05',
-    github: 'https://github.com/sonal0212/TaskFlow-AI',
-    live: 'https://taskflowwithai.netlify.app/',
-    image: screenshot('https://taskflowwithai.netlify.app/'),
-  },
-  {
-    title: 'GID Supervision',
-    subtitle: 'Field Supervision & Workforce Management',
-    period: 'Apr 2024 — Present',
-    description:
-      'End-to-end supervision platform for managing field agents, assignments, and real-time status tracking. Role-based dashboards for supervisors and agents, attendance logging, task dispatch, and live reporting, with a responsive UI supporting both desktop supervisors and mobile field workers.',
-    tags: ['Java', 'jQuery', 'Node.js', 'PostgreSQL', 'REST API', 'ApexCharts', 'Web Push API'],
-    accent: '#7B3FA0',
-    label: '06',
-    github: 'https://github.com/sonal0212/Getting-IT-Done',
-    live: 'https://gidsupervision.netlify.app/',
-    image: screenshot('https://gidsupervision.netlify.app/', 3000),
   },
 ]
 
@@ -244,8 +219,8 @@ export default function Projects() {
           <p className="section-stamp">§ 03 — Things I Built</p>
           <h2 className="section-title">Projects I'm <em>proud of.</em></h2>
           <p className="projects__intro">
-            Agentic AI, LLM pipelines, and the backends that carry them. Most of my
-            production work lives behind company walls — these are the ones I can show you.
+            Most of my production work lives behind company walls. These are the
+            ones I can show you, with code, tests and CI.
           </p>
         </div>
 

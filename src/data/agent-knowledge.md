@@ -14,11 +14,11 @@
 
 ## Who Sonal is
 
-Sonal Singh is a Backend Developer specialising in the intersection of scalable microservices and Generative AI. She is a Software Engineer at PetroIT Software Solutions, based in Gurugram, India, with over two years of experience. She works on agentic AI, LLM and AI data systems and the backends underneath them — MCP servers, RAG pipelines, and multi-provider LLM routing, running on production Java and Spring Boot microservices she owns end to end. Her work centres on turning complex business requirements into clean, scalable systems that people actually depend on. Her own summary of her approach: understand the domain deeply, write clean and testable code, and ship solutions users genuinely rely on.
+Sonal Singh is a software engineer at PetroIT Software Solutions in Gurugram, India, working there since February 2024. She builds production AI services on Java with Spring Boot and on Python: an MCP agent server, RAG and multi-model LLM routing, document-AI pipelines and event-driven ingestion services, together with the retries, access control, monitoring, evaluation gates and CI/CD that keep them reliable in production. Her approach: understand the domain, write clean and testable code, and ship things people actually rely on.
 
 ## Current focus
 
-Sonal is focused on agentic AI systems: LLM orchestration, MCP tooling, retrieval-augmented generation, knowledge-based bots, prompt engineering, and the guardrails and reliability work that lets agents actually run in production — all built on top of real backends rather than as demos. She is currently fine-tuning the Qwen3-VL vision-language model with LoRA for document AI, and building governed AI data tooling: MCP servers that serve governed data to agents, AI-ready data pipelines, and evaluation gates for model changes. She also works with spec-driven software development using AI tools, an approach she used to win a company hackathon. She is actively exploring agentic AI systems and distributed architectures. She describes her philosophy as writing code that scales, not just code that works.
+Sonal is focused on production AI systems and the backend engineering around them: LLM orchestration, RAG, AI agents and MCP, plus MLOps practices such as evaluation gates, drift monitoring and safe rollback. She is currently building a PyTorch LoRA fine-tuning pipeline for the Qwen3-VL vision-language model, with vLLM serving on an internal GPU server behind the AI gateway.
 
 ## What Sonal builds at PetroIT
 
@@ -29,7 +29,7 @@ Sonal builds backend and AI systems for PetroIT's enterprise platforms. She work
 
 ## Engineering outcomes at PetroIT
 
-Sonal has achieved measurable, quantified results at PetroIT — these are her main engineering achievements and the impact she has delivered. She engineered a role-based access control framework with Spring Security that cut security-related support tickets by 25% and met enterprise audit compliance. She optimised PostgreSQL schemas and indexed and tuned over 20 queries for a 40% reduction in response times. She built a real-time push notification system on the Web Push API that lifted user engagement by 35%. She holds SonarQube code quality at 95% across multi-tenant services, and she deployed knowledge-based bots using LLMs and retrieval-augmented generation that cut manual support lookups and sped up user self-service. The enterprise platform she works on serves over 5,000 users.
+Her main results at PetroIT: she built Kalp, a production MCP server with 15 tools across six agents; she is the main developer of Anuvaad, an LLM translation platform; she built the event-driven telemetry ingestion service for Flight61; and she built document-AI pipelines for Verifyd. She tuned more than 20 PostgreSQL queries to keep a SaaS platform under 100 milliseconds, set up Prometheus and Grafana monitoring, and runs CI/CD with GitHub Actions, Jenkins and AWS.
 
 ## Career progression at PetroIT
 
@@ -66,12 +66,11 @@ Proost is a multi-tenant B2B SaaS for beverage distribution built by a PetroIT t
 
 ## Qwen3-VL fine-tuning for document AI
 
-Sonal is currently fine-tuning Qwen3-VL, a vision-language model, with LoRA for document AI — classifying document types, splitting multi-document PDFs and extracting printed fields. Only small adapter layers are trained on a frozen base model, with QLoRA as a fallback if memory requires it. The training data comes from the current model's own outputs that a person verified or corrected; the corrected ones are the most valuable because they teach new behaviour. The tuned model is adopted only if it beats the current model in a blind test, and it plugs into the same document-AI service API so no product code changes. This work is in progress, so there are no final results yet.
+Sonal is building the fine-tuning pipeline for a document-extraction model: Qwen3-VL 8B Instruct trained with LoRA using PyTorch and the ms-swift framework, to read about ten fields from pipeline inspection certificates. She wrote the data pipeline (downloading reports, converting each PDF page to an image with PyMuPDF, pre-labelling with the current model, human review, and JSONL datasets split by document so no report appears in two sets), the training code (LoRA, checkpoints, resume and merge), and the inference and evaluation code that scores the new model field by field against the current one; 278 unit tests pass without a GPU. She also designed the GPU server it runs on: separate Docker containers for training and vLLM serving on an internal NVIDIA GPU, reachable only through the AI gateway, with no document data sent to cloud models. The new model ships only if it gains at least five points of field accuracy with no rise in invented values, and the current model stays as fallback. The pilot is waiting on GPU hardware, so there are no training results yet.
 
 ## Open-source AI data projects
 
-Sonal has three open-source Python projects on her GitHub focused on AI data engineering, each with tests and CI. Governed MCP Data Server distributes governed datasets to AI agents over MCP with role-based access, PII masking, row-level filters, SQL guardrails, lineage, quality checks and a hash-chained audit log, with 68 tests. AI-Ready Data Pipeline turns raw financial data into validated, embedded, AI-ready data with YAML data-quality rules and quarantine, run lineage, and a FastAPI search and question-answering API, with 70 tests. Model Governance Gate is a model and prompt registry with evaluation gates, four-eyes approval, PSI and KS drift monitoring, rollback and a tamper-evident audit trail, with 83 tests. All three run on synthetic data and work offline.
-
+Sonal has two open-source Python projects focused on production AI engineering, each with tests and CI on GitHub Actions. Model Governance Gate is MLOps release control for model and prompt changes: evaluation gates, an A/B significance test against production, two-person approval, MLflow tracking and model registry sync, a streaming drift monitor that reads inference events from Kafka, and one-command rollback, with 104 tests. Governed MCP Data Server gives AI agents read-only data access with role-based access, PII masking, SQL guardrails and a tamper-evident audit log, and adds AI asset discovery and a knowledge graph for impact analysis with Neo4j as an optional backend, with 98 tests. She also has an earlier AI-ready data pipeline project with data-quality rules and a RAG API.
 
 ## Knowledge-based bots — multi-agent architecture
 
@@ -111,15 +110,15 @@ The agent you're talking to right now is a project in its own right, and Sonal b
 
 ## Technical stack and skills
 
-Sonal's stack and tech stack in short: Java with Spring Boot on the backend, React and Next.js on the front end, PostgreSQL for data, LLM and RAG tooling for the AI layer, and AWS with Docker for deployment. In full, her languages are Java, Python, JavaScript, TypeScript, SQL, HTML5, CSS3, and jQuery. Her frameworks are Spring Boot, Spring MVC, Spring Data JPA, Spring Security, Spring AI, Hibernate, Next.js, React, Bootstrap, and Maven. Her databases and data stores are PostgreSQL, MySQL, MongoDB, Redis, RabbitMQ, Firebase, and Supabase.
+Sonal's stack in short: Java with Spring Boot, Spring Security and Spring AI, Python with FastAPI, TypeScript with Node.js, SQL and PostgreSQL, REST APIs, microservices and event-driven processing with Kafka and webhooks. For AI: LLM orchestration and multi-model routing, RAG, AI agents and MCP, vector search with pgvector and Qdrant, PyTorch with LoRA fine-tuning of Qwen3-VL using ms-swift, vLLM serving, and LangChain. For MLOps and reliability: MLflow, evaluation gates, A/B tests, drift monitoring, rollback, retries, circuit breakers, dead-letter queues, Prometheus and Grafana. For cloud and security: AWS EC2 and S3, Docker, Kubernetes, GitHub Actions, Jenkins, JWT and OAuth2, role-based access control, PII masking and audit logging.
 
 ## Backend and architecture skills
 
-On the backend Sonal works with RESTful APIs, MVC architecture, microservices, JWT and session authentication, WebSocket with STOMP, CRUD systems, JSON and API integration, data ingestion, debugging, and backend automation. Her tooling covers Git, GitHub, GitHub Actions, Docker, CI/CD pipelines, AWS EC2 and S3, cloud deployments, IntelliJ IDEA, VS Code, Postman, n8n, webhooks, Linux, and production support.
+On the backend Sonal builds REST APIs and microservices in Java with Spring Boot and in Python with FastAPI, event-driven services with state machines, retries with backoff, dead-letter queues and circuit breakers, async APIs with webhooks, and work-stealing batch queues. She secures services with JWT, OAuth2 and role-based access control, and ships them with Docker, Kubernetes, Jenkins, GitHub Actions and AWS.
 
 ## AI and agentic engineering skills
 
-Sonal's agentic AI stack is LangGraph, LangChain, MCP (Model Context Protocol), FastAPI, multi-agent orchestration, and multi-provider LLM routing across Claude, GPT, Gemini, Ollama, DeepSeek, NVIDIA NIM, and OpenRouter, plus prompt engineering and tool and function calling. On retrieval she does RAG pipeline design, pgvector, Qdrant, document fingerprinting, and retrieval optimisation. She also works with spec-driven development using AI tools, and uses Claude Code, Cursor, and GitHub Copilot day to day. She is fine-tuning Qwen3-VL with LoRA for document AI, and works on AI data governance: data quality rules, lineage, PII masking, evaluation gates and drift monitoring. She has shipped production agentic systems — Kalp, the knowledge-based bots, Anuvaad, and the Flight61 assistant. The voice agent you're talking to right now is also hers: RAG over a curated knowledge base, with speech-to-text and text-to-speech wired through her own serverless proxies.
+Sonal's AI work covers MCP servers, multi-agent tool calling, multi-provider LLM routing across Claude, GPT, Ollama and DeepSeek, RAG on PostgreSQL pgvector and Qdrant, document AI with human review, and LoRA fine-tuning of Qwen3-VL. On the MLOps side she builds evaluation gates, A/B significance tests, MLflow tracking and model registries, drift monitoring and rollback. Production examples are Kalp, Anuvaad, the Flight61 assistant and Verifyd document AI; the voice agent on this site is hers too.
 
 ## Integrations and automation skills
 
@@ -139,11 +138,11 @@ Sonal has not stated a preference between remote, hybrid, or onsite arrangements
 
 ## Track record in numbers
 
-Across her career Sonal has over two years of professional experience, has shipped around 45 features, has impacted more than 5,000 users, and maintains seven active projects. She has been promoted twice at PetroIT, from intern to Associate Developer to Software Engineer, and won a ₹2 lakh company hackathon prize. Specific measured results include a 40% reduction in database query response times, a 25% drop in security-related support tickets, a 35% lift in user engagement from push notifications, a 40% decrease in data retrieval time, and a 95%-plus SonarQube code quality score.
+Sonal has worked at PetroIT since February 2024 and has been promoted twice, from intern to Associate Developer to Software Engineer. She has shipped four production AI systems (Kalp, Anuvaad, the Flight61 assistant and Verifyd document AI), including 15 MCP tools in Kalp. She tuned more than 20 PostgreSQL queries to keep a platform under 100 milliseconds, and she won a ₹2 lakh company hackathon prize with her team.
 
 ## Resume
 
-Sonal's resume is downloadable from the "resume" button in the top navigation of this site, and again from the Contact section at the bottom. It covers her work as a Software Engineer at PetroIT Software Solutions — Kalp and the MCP server work, multi-provider LLM routing, RAG pipelines, and the Java and Spring Boot backend underneath — along with Flight61 and Anuvaad, her education at Chandigarh University, and her full technical stack, in more detail than this conversation can.
+Sonal's resume is downloadable from the "resume" button in the top navigation of this site, and again from the Contact section. It covers her work as a software engineer at PetroIT — Kalp, LLM routing and RAG, Anuvaad, Flight61, Verifyd document AI and the Qwen3-VL fine-tuning — her open-source MLOps and MCP projects, her education at Chandigarh University and her skills, in more detail than this conversation can.
 
 ## Contact policy
 
