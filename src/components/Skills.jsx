@@ -84,6 +84,26 @@ const skillGroups = [
       'Claude / OpenAI / Gemini APIs',
       'Ollama, DeepSeek, NVIDIA NIM, OpenRouter',
       'Open-source LLMs (Qwen, Mistral, Gemma, LLaMA)',
+      'Fine-Tuning (LoRA / QLoRA, Qwen3-VL)',
+      'Document AI (Classify, Split, Extract)',
+    ],
+  },
+  {
+    category: 'AI Data & Governance',
+    icon: '⛨',
+    color: '#8A4B08',
+    skills: [
+      'ETL / ELT Pipelines',
+      'Pandas',
+      'DuckDB',
+      'Data Quality Rules & Quarantine',
+      'Data Lineage',
+      'PII Masking',
+      'Audit Trails',
+      'Evaluation Gates',
+      'Drift Monitoring (PSI / KS)',
+      'Model Registry & Rollback',
+      'Langfuse / Promptfoo',
     ],
   },
   {
@@ -91,7 +111,8 @@ const skillGroups = [
     icon: '✓',
     color: '#1A5C3A',
     skills: [
-      'JUnit (319 tests on Flight61)',
+      'JUnit',
+      'pytest',
       'SonarQube (95% score)',
       'Code Review',
       'SIT / UAT Triage',
@@ -205,7 +226,7 @@ export default function Skills() {
 
         {/* Handwritten aside */}
         <div className="skills__aside caveat">
-          * always learning — currently exploring agentic AI systems and distributed architectures.
+          * always learning — currently fine-tuning Qwen3-VL for document AI.
         </div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './Hero.css'
 
 const FIRST = 'Sonal'
@@ -106,18 +106,19 @@ export default function Hero() {
 
           {/* Handwritten subtitle */}
           <p className="hero__subtitle caveat">
-            Software Engineer ✦ Agentic AI & LLM Systems ✦ 2+ yrs
+            Backend Developer ✦ Microservices × Generative AI ✦ 2+ yrs
           </p>
 
           <div className="hero__divider" />
 
           {/* Summary */}
           <p className="hero__summary">
-            Results-driven engineer who turns complex business problems into clean,
-            scalable systems. I ship production{' '}
-            <mark>agentic AI</mark> — MCP servers, <mark>RAG pipelines</mark>, and
-            multi-provider LLM routing — on top of the{' '}
-            <mark>Java / Spring Boot</mark> backends I build and own.
+            Backend developer at the intersection of scalable microservices and
+            Generative AI. I ship production{' '}
+            <mark>MCP servers</mark>, <mark>RAG and AI data pipelines</mark>, and
+            the governance that keeps models safe to ship — on{' '}
+            <mark>Java / Spring Boot</mark> and Python backends. Currently
+            fine-tuning <mark>Qwen3-VL</mark> for document AI.
           </p>
 
           {/* Quick stats */}

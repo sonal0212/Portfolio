@@ -16,6 +16,7 @@ const experience = [
       'Own the architecture and buildout of Mozaic, a multitenant SaaS platform on Java (Spring Boot), microservices, and PostgreSQL — built for 1M+ request traffic while preserving modular architecture and system reliability.',
       'Designed and built Kalp, a production MCP (Model Context Protocol) server embedded in Mozaic, publishing 15 tools across six specialised agents — reporting, analysis, form-fill, document-linking, LOV management, and extraction — with tool-calling, persisted chat memory, and streaming responses.',
       'Implemented multi-provider LLM routing (Claude, GPT, Ollama, DeepSeek, NVIDIA NIM, OpenRouter) through a custom ModelRouter, plus a pgvector-backed RAG and document-fingerprinting pipeline, shipped via Docker and Jenkins with JWT/OAuth2-secured endpoints for external clients.',
+      'Fine-tuning Qwen3-VL with LoRA for document AI (classification, splitting, field extraction), training on human-verified and human-corrected outputs; the tuned model ships only if it beats the current model in a blind test.',
       'Designed a multi-agent knowledge-bot architecture — each agent scoped to its own domain, tools, and data behind a shared orchestration layer, with least-privilege tool access enforced at the middleware layer and shared vector memory for secure cross-agent knowledge sharing.',
       'Built a secure RBAC framework with Spring Security handling permission edge cases and auth failures across multi-tenant services; cut security-related support tickets by 25% while holding SonarQube quality at 95%.',
       'Indexed and tuned 20+ PostgreSQL queries, cutting response times by 40%; automated build and deploy pipelines on GitHub Actions and AWS (EC2, S3).',
@@ -23,7 +24,7 @@ const experience = [
       'Tracked and triaged issues through SIT, UAT, and performance testing in an Agile team, and reviewed the Angular components consuming our REST APIs.',
       'Started as an intern: integrated ApexCharts for interactive data visualisation (bar, line, pie, area) replacing static CSV exports, and built 20+ responsive, accessible UI components alongside UI/UX designers.',
     ],
-    tags: ['Java 21', 'Spring Boot', 'Microservices', 'MCP', 'LangGraph', 'pgvector', 'RAG', 'PostgreSQL', 'Spring Security', 'Docker', 'Jenkins', 'AWS', 'SonarQube'],
+    tags: ['Java 21', 'Spring Boot', 'Microservices', 'MCP', 'LangGraph', 'pgvector', 'RAG', 'Qwen3-VL', 'LoRA', 'PostgreSQL', 'Spring Security', 'Docker', 'Jenkins', 'AWS', 'SonarQube'],
   },
 ]
 
@@ -33,22 +34,46 @@ const engagements = [
     name: 'Flight61',
     client: 'Chimes Aviation Academy',
     tagline: 'Aviation safety & pilot-training analytics',
+    docs: 'https://github.com/sonal0212/flight61-safety-analytics',
     bullets: [
-      'Wrote a framework-free rules engine — ~19 independent rules, 319 JUnit tests, ~46,000 lines in Java 21 / Spring Boot 3.3.5 — to catch and grade safety events from per-second flight telemetry.',
-      'Set up async ingestion pipelines on dedicated thread pools for telemetry, sortie logs, and nightly CRM syncs, so none of it blocks live HTTP traffic.',
-      'Integrated the Claude API to turn raw findings into plain-English debrief narratives, plus an admin AI chatbot answering natural-language questions against a read-only DB view, with WhatsApp Cloud API and Zoho CRM webhook integrations.',
+      'Built the real-time telemetry ingestion service (event state machine, retries with backoff, dead-letter queue, circuit breaker, poller for missed logs) that feeds per-second flight data into the team\'s ~19-rule safety engine.',
+      'Built WhatsApp and email alerting with role-based routing and delivery-status webhooks, and fixed a debrief-timeline crash with a regression test that replays redacted real data.',
+      'Built the first version of “Ask Flight61”, a Claude-powered assistant answering natural-language questions over a read-only database view.',
     ],
-    tags: ['Java 21', 'Spring Boot 3.3.5', 'JUnit', 'MySQL', 'Hibernate', 'Claude API', 'Zoho CRM', 'WhatsApp Cloud API'],
+    tags: ['Java', 'Spring Boot', 'Spring Retry', 'PostgreSQL', 'MySQL', 'Claude API', 'WhatsApp Cloud API'],
   },
   {
     name: 'Anuvaad',
     client: 'PetroIT',
-    tagline: 'AI-powered multilingual enterprise platform',
+    tagline: 'AI-powered translation-management platform',
+    docs: 'https://github.com/sonal0212/anuvaad-translation-platform',
     bullets: [
-      'Built resilient multi-LLM job orchestration (Mistral, LLaMA, Gemma, GPT-class) with automatic retries, rollback, and idempotent re-processing, so a partial failure never corrupts the output.',
-      'Added a work-stealing batch pipeline, secure external REST APIs, webhook integrations, RBAC, governance-based approval flows, and real-time SSE progress tracking.',
+      'Main developer: built a translation chain across self-hosted LLMs (Mistral, Llama, Gemma, GPT-OSS) with a validator that catches prompt leakage, script errors and entity damage, per-provider rate limits and a circuit breaker.',
+      'Added a work-stealing batch queue, a database-backed retry queue, idempotent chunked imports, an async external API with webhooks, RBAC, approval workflows, and real-time SSE progress.',
     ],
-    tags: ['Java', 'Spring Boot', 'Multi-LLM', 'SSE', 'RBAC', 'Webhooks'],
+    tags: ['Node.js', 'TypeScript', 'Express', 'React', 'PostgreSQL', 'Multi-LLM', 'SSE', 'RBAC', 'Webhooks'],
+  },
+  {
+    name: 'Verifyd',
+    client: 'PetroIT',
+    tagline: 'Pipeline-integrity (TVC) data platform',
+    docs: 'https://github.com/sonal0212/verifyd-pipeline-integrity-platform',
+    bullets: [
+      'Worked on ingestion of CSV, Excel, MS Access and Esri Geodatabase data into a governed data model, transformed by a configurable chain of ~20 data transformers.',
+      'Worked on data quality and compliance: validation processors, domain constraints and audit trails producing TVC (Traceable, Verifiable, Complete) gap reports, plus document AI (split, classify, extract, link) with human review.',
+    ],
+    tags: ['Java', 'Spring Boot', 'Python', 'PostgreSQL', 'pgvector', 'MCP', 'Document AI'],
+  },
+  {
+    name: 'Proost',
+    client: 'PetroIT',
+    tagline: 'Multi-tenant B2B distribution SaaS',
+    docs: 'https://github.com/sonal0212/proost-platform',
+    bullets: [
+      'Built the prototype-to-PostgreSQL migration service (dependency-ordered, dry-run, per-table reports) that rebuilt ~99.95% of rows across 73 tables.',
+      'Built the first idempotent accounting-sync voucher queue, data-quality import pipelines, and schema-driven LLM document extraction with human review.',
+    ],
+    tags: ['Java 21', 'Spring Boot', 'React', 'PostgreSQL', 'Node.js', 'LLM Extraction', 'MCP'],
   },
 ]
 
@@ -161,7 +186,17 @@ export default function Work() {
                   <div key={e.name} className="engagement">
                     <div className="engagement__head">
                       <h4 className="engagement__name">{e.name}</h4>
-                      <span className="engagement__client mono">{e.client}</span>
+                      <span className="engagement__client mono">
+                        {e.client}
+                        {e.docs && (
+                          <>
+                            {' · '}
+                            <a href={e.docs} target="_blank" rel="noopener noreferrer">
+                              docs ↗
+                            </a>
+                          </>
+                        )}
+                      </span>
                     </div>
                     <p className="engagement__tagline caveat">{e.tagline}</p>
                     <ul className="work-card__bullets">

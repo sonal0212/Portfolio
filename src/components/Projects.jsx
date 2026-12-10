@@ -8,6 +8,42 @@ const screenshot = (url, waitMs = 0) => {
 
 const projects = [
   {
+    title: 'Governed MCP Data Server',
+    subtitle: 'Governed AI data distribution over MCP',
+    period: '2026',
+    description:
+      'An MCP server that distributes governed datasets to AI agents. API keys map to roles that control which datasets and columns are visible, PII is masked by classification, rows are filtered per role, and SQL is parsed so only single read-only queries on allowed datasets run. Every call lands in a hash-chained audit log, with lineage and freshness/quality checks exposed as tools. 68 tests, CI on GitHub Actions.',
+    tags: ['Python', 'MCP', 'DuckDB', 'sqlglot', 'RBAC', 'PII Masking', 'Audit Log', 'Prometheus'],
+    accent: '#8A4B08',
+    label: '01',
+    github: 'https://github.com/sonal0212/governed-mcp-data-server',
+    image: screenshot('https://github.com/sonal0212/governed-mcp-data-server'),
+  },
+  {
+    title: 'AI-Ready Data Pipeline',
+    subtitle: 'ETL → data quality → embeddings → RAG',
+    period: '2026',
+    description:
+      'Turns raw financial data (CSV, Excel, Parquet, text filings) into validated, AI-ready data. Declarative YAML quality rules quarantine bad rows and fail the run on critical breaches, every run records its lineage, and documents are chunked and embedded for a FastAPI search and question-answering API with citations. 70 tests, runs fully offline.',
+    tags: ['Python', 'Pandas', 'FastAPI', 'pgvector', 'RAG', 'Data Quality', 'Lineage', 'Docker'],
+    accent: '#1F6F78',
+    label: '02',
+    github: 'https://github.com/sonal0212/ai-ready-data-pipeline',
+    image: screenshot('https://github.com/sonal0212/ai-ready-data-pipeline'),
+  },
+  {
+    title: 'Model Governance Gate',
+    subtitle: 'Evaluation gates before any model swap',
+    period: '2026',
+    description:
+      'A model and prompt registry with a lifecycle state machine. Candidates must pass YAML-defined evaluation gates (accuracy, schema validity, no regression against production) and get four-eyes approval before promotion. PSI/KS drift checks flag production models for re-evaluation, rollback is one command, and every change is recorded in a tamper-evident audit trail. 83 tests.',
+    tags: ['Python', 'FastAPI', 'SQLAlchemy', 'Evaluation Gates', 'Drift Monitoring', 'MLOps'],
+    accent: '#5B2C83',
+    label: '03',
+    github: 'https://github.com/sonal0212/model-governance-gate',
+    image: screenshot('https://github.com/sonal0212/model-governance-gate'),
+  },
+  {
     title: 'Receipt Slayer',
     subtitle: 'AI Expense Pipeline — Hackathon Winner, ₹2L',
     period: '2026',
@@ -15,9 +51,9 @@ const projects = [
       'Winner of the AI Trailblazer Hackathon, a company-wide event at PetroIT — built by a team using spec-driven development with AI tools. A multi-model pipeline turns a receipt photo into structured data: OCR text extraction → LLM categorisation → DB insert, with monthly reporting and anomaly flagging on top. The Claude API generates natural-language financial insights. Shipped alongside a full BRD, pitch deck, and architecture diagrams.',
     tags: ['Claude API', 'OpenAI', 'OCR', 'Multi-Model Pipeline', 'React Native', 'Node.js', 'PostgreSQL'],
     accent: '#1A5C3A',
-    label: '01',
+    label: '04',
     award: 'Hackathon Winner · ₹2 Lakh',
-    github: 'https://github.com/sonal0212',
+    github: 'https://github.com/sonal0212/Receipt-Slayer',
     live: 'https://receipt-slayer.netlify.app/',
     image: screenshot('https://receipt-slayer.netlify.app/'),
   },
@@ -29,7 +65,7 @@ const projects = [
       'Spring AI with GPT-4o-mini drives intelligent task suggestions and auto-prioritisation, on a Spring Boot backend built for concurrency: Redis read-through caching to relieve PostgreSQL, JWT auth with short-lived access tokens, refresh-token rotation, and Redis token blacklisting. Real-time multi-user collaboration over WebSocket (STOMP).',
     tags: ['Spring AI', 'OpenAI', 'Spring Boot', 'Next.js', 'TypeScript', 'PostgreSQL', 'Redis', 'WebSocket', 'JWT'],
     accent: '#2C4A7C',
-    label: '02',
+    label: '05',
     github: 'https://github.com/sonal0212/TaskFlow-AI',
     live: 'https://taskflowwithai.netlify.app/',
     image: screenshot('https://taskflowwithai.netlify.app/'),
@@ -42,8 +78,8 @@ const projects = [
       'End-to-end supervision platform for managing field agents, assignments, and real-time status tracking. Role-based dashboards for supervisors and agents, attendance logging, task dispatch, and live reporting, with a responsive UI supporting both desktop supervisors and mobile field workers.',
     tags: ['Java', 'jQuery', 'Node.js', 'PostgreSQL', 'REST API', 'ApexCharts', 'Web Push API'],
     accent: '#7B3FA0',
-    label: '03',
-    github: 'https://github.com/sonal0212',
+    label: '06',
+    github: 'https://github.com/sonal0212/Getting-IT-Done',
     live: 'https://gidsupervision.netlify.app/',
     image: screenshot('https://gidsupervision.netlify.app/', 3000),
   },
@@ -81,7 +117,11 @@ function ProjectRow({ project, index }) {
           <div className="project-row__browser-bar">
             <span /><span /><span />
             <div className="project-row__url-bar mono">
-              {project.live?.replace('https://', '') || 'this page — § 06 ask me anything'}
+              {project.live
+                ? project.live.replace('https://', '')
+                : project.anchor
+                  ? 'this page — § 06 ask me anything'
+                  : project.github.replace('https://', '')}
             </div>
           </div>
           <div className="project-row__screen">
