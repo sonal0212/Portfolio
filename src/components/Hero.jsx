@@ -113,12 +113,13 @@ export default function Hero() {
 
           {/* Summary */}
           <p className="hero__summary">
-            I build production AI services on <mark>Java / Spring Boot</mark> and
-            Python: an <mark>MCP agent server</mark>, <mark>RAG</mark> and
-            multi-model LLM routing, document-AI pipelines and event-driven
-            ingestion, plus the retries, access control, monitoring and
-            evaluation gates that keep them reliable. Currently building a{' '}
-            <mark>PyTorch LoRA</mark> fine-tuning pipeline for Qwen3-VL.
+            I'm a software engineer who builds AI that holds up in production. At
+            PetroIT I've shipped an <mark>MCP server</mark> that lets AI assistants
+            work inside our SaaS platform, <mark>LLM pipelines</mark> with RAG and
+            multi-model routing, and event-driven services in{' '}
+            <mark>Java and Python</mark> that keep running when things fail. Right
+            now I'm building a <mark>PyTorch / LoRA</mark> pipeline to fine-tune a
+            vision-language model that reads inspection documents.
           </p>
 
           {/* Quick stats */}
