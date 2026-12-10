@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import './Work.css'
+import Highlight from './Highlight'
 
 const experience = [
   {
@@ -8,16 +9,15 @@ const experience = [
     location: 'Gurugram, India',
     period: 'Feb 2024 — Present',
     current: true,
-    progression: 'Software Developer Intern → Associate Developer → Software Engineer',
     bullets: [
-      'Built Kalp, a production MCP server (Java, Spring AI) that lets AI assistants work inside a multitenant SaaS platform through 15 tools across six agents (reporting, form filling, document linking, extraction), secured with JWT/OAuth2 and shipped with Docker and Jenkins.',
-      'Built multi-model LLM routing (Claude, GPT, Ollama, DeepSeek) and RAG over PostgreSQL pgvector so answers are grounded in company documents.',
-      'Building the fine-tuning pipeline for a document-extraction model (Qwen3-VL 8B, LoRA, PyTorch/ms-swift): PDF-to-image ingestion, human-verified datasets split by document to prevent leakage, training with checkpoints and resume, and field-level evaluation against the current model; 278 unit tests run without a GPU.',
-      'Designed its deployment on an internal NVIDIA GPU server: separate Docker containers for training and vLLM serving, reachable only through the AI gateway, with a go/no-go gate and the current model kept as fallback.',
-      'Worked on a self-hosted AI platform on Kubernetes: API gateway for models, PII redaction and an evaluation gate that tests every model swap before release.',
-      'Tuned 20+ PostgreSQL queries to keep a SaaS platform under 100 ms; set up Prometheus/Grafana monitoring and CI/CD with GitHub Actions, Jenkins and AWS (EC2, S3); review code for the team.',
+      'Built **Kalp, a production MCP server** (Java, Spring AI) that lets AI assistants work inside a multitenant SaaS platform through **15 tools across six agents** (reporting, form filling, document linking, extraction), secured with JWT/OAuth2 and shipped with Docker and Jenkins.',
+      'Built **multi-model LLM routing** (Claude, GPT, Ollama, DeepSeek) and **RAG with vector search on pgvector and Qdrant**, so answers are grounded in company documents.',
+      'Building the **fine-tuning pipeline for a document-extraction model** (Qwen3-VL 8B, LoRA, PyTorch/ms-swift): PDF-to-image ingestion, human-verified datasets split by document to prevent leakage, training with checkpoints and resume, and field-level evaluation against the current model; **278 unit tests** run without a GPU.',
+      'Designed its **deployment on an internal NVIDIA GPU server**: separate Docker containers for training and vLLM serving, reachable only through the AI gateway, with a **go/no-go gate** and the current model kept as fallback.',
+      'Worked on a **self-hosted AI platform on Kubernetes**: API gateway for models, **PII redaction** and an **evaluation gate** that tests every model swap before release.',
+      'Tuned **20+ PostgreSQL queries** to keep a SaaS platform **under 100 ms**; set up Prometheus/Grafana monitoring and CI/CD with GitHub Actions, Jenkins and AWS (EC2, S3); review code for the team.',
     ],
-    tags: ['Java', 'Spring Boot', 'Spring AI', 'Python', 'PyTorch', 'vLLM', 'MCP', 'RAG', 'pgvector', 'Docker', 'Kubernetes', 'AWS'],
+    tags: ['Java', 'Spring Boot', 'Spring AI', 'Python', 'PyTorch', 'vLLM', 'MCP', 'RAG', 'pgvector', 'Qdrant', 'Docker', 'Kubernetes', 'AWS'],
   },
 ]
 
@@ -29,8 +29,8 @@ const engagements = [
     tagline: 'LLM translation platform — main developer',
     docs: 'https://github.com/sonal0212/anuvaad-translation-platform',
     bullets: [
-      'LLM translation chain across self-hosted models with output validation, per-provider rate limits and a circuit breaker.',
-      'Work-stealing batch queue, database-backed retry queue, async external API with webhooks, RBAC and approval workflows.',
+      '**LLM translation chain** across self-hosted models with output validation, per-provider rate limits and a **circuit breaker**.',
+      '**Work-stealing batch queue**, database-backed **retry queue**, async external API with webhooks, RBAC and approval workflows.',
     ],
     tags: ['Node.js', 'TypeScript', 'PostgreSQL', 'LLMs', 'Webhooks'],
   },
@@ -40,8 +40,8 @@ const engagements = [
     tagline: 'Event-driven telemetry ingestion and AI assistant',
     docs: 'https://github.com/sonal0212/flight61-safety-analytics',
     bullets: [
-      'Telemetry ingestion service with a state machine, retries with backoff, dead-letter queue and circuit breaker, feeding the flight-safety rules engine.',
-      'WhatsApp/email alerting and a Claude-based Q&A assistant over a read-only database view.',
+      '**Telemetry ingestion service** with a state machine, retries with backoff, **dead-letter queue** and circuit breaker, feeding the flight-safety rules engine.',
+      'WhatsApp/email alerting and a **Claude-based Q&A assistant** over a read-only database view.',
     ],
     tags: ['Java', 'Spring Boot', 'PostgreSQL', 'Claude API'],
   },
@@ -51,7 +51,7 @@ const engagements = [
     tagline: 'Document AI for regulated pipeline records',
     docs: 'https://github.com/sonal0212/verifyd-pipeline-integrity-platform',
     bullets: [
-      'Pipelines that split, classify and extract fields from scanned documents and link them to asset records, with human review of low-confidence results.',
+      'Pipelines that **split, classify and extract fields from scanned documents** and link them to asset records, with **human review of low-confidence results**.',
     ],
     tags: ['Python', 'Java', 'pgvector', 'MCP', 'Document AI'],
   },
@@ -97,9 +97,6 @@ function WorkCard({ job, index }) {
               {job.company}
               <span className="work-card__location mono"> — {job.location}</span>
             </p>
-            {job.progression && (
-              <p className="work-card__progression caveat">{job.progression}</p>
-            )}
           </div>
           <div className="work-card__period-wrap">
             <span className="work-card__period mono">{job.period}</span>
@@ -111,7 +108,7 @@ function WorkCard({ job, index }) {
 
         <ul className="work-card__bullets">
           {job.bullets.map((b, i) => (
-            <li key={i}>{b}</li>
+            <li key={i}><Highlight text={b} /></li>
           ))}
         </ul>
 
@@ -146,7 +143,7 @@ export default function Work() {
           <p className="section-stamp">§ 02 — Work History</p>
           <h2 className="section-title">Where I've <em>worked.</em></h2>
           <p className="work__intro">
-            Two years at the same company — intern to Software Engineer, two promotions. Here's what I built.
+            Two years at PetroIT building production AI and backend systems. Here's what I built.
           </p>
         </div>
 
@@ -181,7 +178,7 @@ export default function Work() {
                     <p className="engagement__tagline caveat">{e.tagline}</p>
                     <ul className="work-card__bullets">
                       {e.bullets.map((b, bi) => (
-                        <li key={bi}>{b}</li>
+                        <li key={bi}><Highlight text={b} /></li>
                       ))}
                     </ul>
                     <div className="work-card__tags">

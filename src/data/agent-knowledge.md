@@ -70,7 +70,7 @@ Sonal is building the fine-tuning pipeline for a document-extraction model: Qwen
 
 ## Open-source AI data projects
 
-Sonal has two open-source Python projects focused on production AI engineering, each with tests and CI on GitHub Actions. Model Governance Gate is MLOps release control for model and prompt changes: evaluation gates, an A/B significance test against production, two-person approval, MLflow tracking and model registry sync, a streaming drift monitor that reads inference events from Kafka, and one-command rollback, with 104 tests. Governed MCP Data Server gives AI agents read-only data access with role-based access, PII masking, SQL guardrails and a tamper-evident audit log, and adds AI asset discovery and a knowledge graph for impact analysis with Neo4j as an optional backend, with 98 tests. She also has an earlier AI-ready data pipeline project with data-quality rules and a RAG API.
+Sonal has two open-source Python projects focused on production AI engineering, each with tests and CI on GitHub Actions. Model Governance Gate is MLOps release control for model and prompt changes: evaluation gates, an A/B significance test against production, two-person approval, MLflow tracking and model registry sync, a streaming drift monitor that reads inference events from Kafka, and one-command rollback, with 104 tests. Governed MCP Data Server gives AI agents read-only data access with role-based access, PII masking, SQL guardrails and a tamper-evident audit log, and adds AI asset discovery and a knowledge graph for impact analysis, with 98 tests. She also has an earlier AI-ready data pipeline project with data-quality rules and a RAG API.
 
 ## Knowledge-based bots — multi-agent architecture
 

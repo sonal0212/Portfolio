@@ -107,3 +107,11 @@ section {
     display: none;
   }
 }
+
+/* Highlighter stroke for key facts in bullets and descriptions */
+mark.hl {
+  background: linear-gradient(transparent 58%, rgba(192, 57, 43, 0.2) 58%);
+  color: var(--ink);
+  font-weight: 600;
+  padding: 0 0.1em;
+}

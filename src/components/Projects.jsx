@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './Projects.css'
+import Highlight from './Highlight'
 
 const screenshot = (url, waitMs = 0) => {
   const wait = waitMs > 0 ? `&waitFor=${waitMs}` : ''
@@ -12,7 +13,7 @@ const projects = [
     subtitle: 'MLOps release control for model changes',
     period: '2026',
     description:
-      'Every model or prompt change goes through evaluation gates, an A/B significance test against production and two-person approval before release. Runs are tracked in MLflow and synced to its model registry, a streaming monitor reads inference events (Kafka) and raises drift alerts, and rollback is one command. Python, FastAPI, Docker, CI on GitHub Actions; 104 tests.',
+      'Every model or prompt change goes through **evaluation gates**, an **A/B significance test** against production and **two-person approval** before release. Runs are tracked in MLflow and synced to its model registry, a streaming monitor reads inference events (Kafka) and raises **drift alerts**, and **rollback is one command**. Python, FastAPI, Docker, CI on GitHub Actions; **104 tests**.',
     tags: ['Python', 'FastAPI', 'MLflow', 'Kafka', 'Drift Monitoring', 'Docker', 'CI/CD'],
     accent: '#5B2C83',
     label: '01',
@@ -24,8 +25,8 @@ const projects = [
     subtitle: 'Secure data access for AI agents',
     period: '2026',
     description:
-      'An MCP server that gives AI agents read-only data access with role-based access, PII masking, SQL guardrails and a tamper-evident audit log. It also discovers and classifies AI assets (agents, models, MCP tools) and keeps a knowledge graph for impact analysis, with Neo4j as an optional backend. Python; 98 tests.',
-    tags: ['Python', 'MCP', 'RBAC', 'PII Masking', 'Neo4j', 'Docker'],
+      'An MCP server that gives AI agents **read-only data access** with **role-based access, PII masking, SQL guardrails** and a **tamper-evident audit log**. It also discovers and classifies AI assets (agents, models, MCP tools) and keeps a **knowledge graph for impact analysis**. Python; **98 tests**.',
+    tags: ['Python', 'MCP', 'RBAC', 'PII Masking', 'Audit Log', 'Docker'],
     accent: '#8A4B08',
     label: '02',
     github: 'https://github.com/sonal0212/governed-mcp-data-server',
@@ -36,7 +37,7 @@ const projects = [
     subtitle: 'Spring AI task platform',
     period: '2024 — Present',
     description:
-      'A real-time task manager on Spring Boot. Spring AI suggests and prioritises tasks, WebSocket (STOMP) keeps users in sync, JWT uses short-lived access tokens with refresh-token rotation, and Redis caching takes load off PostgreSQL.',
+      'A real-time task manager on Spring Boot. **Spring AI suggests and prioritises tasks**, **WebSocket (STOMP)** keeps users in sync, JWT uses short-lived access tokens with **refresh-token rotation**, and **Redis caching** takes load off PostgreSQL.',
     tags: ['Java', 'Spring Boot', 'Spring AI', 'Redis', 'WebSocket', 'JWT', 'PostgreSQL'],
     accent: '#2C4A7C',
     label: '03',
@@ -49,7 +50,7 @@ const projects = [
     subtitle: 'OCR + LLM expense pipeline',
     period: '2026',
     description:
-      'Winner of the AI Trailblazer Hackathon at PetroIT, built as a team. A receipt photo goes through OCR, LLM categorisation and a database insert, with monthly reporting and anomaly flagging on top.',
+      '**Winner of the AI Trailblazer Hackathon** at PetroIT, built as a team. A receipt photo goes through **OCR, LLM categorisation** and a database insert, with monthly reporting and anomaly flagging on top.',
     tags: ['Claude API', 'OpenAI', 'OCR', 'Node.js', 'PostgreSQL'],
     accent: '#1A5C3A',
     label: '04',
@@ -154,7 +155,7 @@ function ProjectRow({ project, index }) {
           </span>
         )}
 
-        <p className="project-row__desc">{project.description}</p>
+        <p className="project-row__desc"><Highlight text={project.description} /></p>
 
         <div className="project-row__tags">
           {project.tags.map((t) => (
